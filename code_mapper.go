@@ -18,8 +18,24 @@
 package fips_state_codes
 
 import (
+	"errors"
 	"fmt"
 )
+
+// ErrUnknownCode is returned when a state code or a FIPS code is not in the map.
+var ErrUnknownCode = errors.New("unknown code")
+
+type unknownCodeError struct {
+	msg string
+}
+
+func (e *unknownCodeError) Error() string {
+	return e.msg
+}
+
+func (e *unknownCodeError) Unwrap() error {
+	return ErrUnknownCode
+}
 
 var stateCodeToFIPSCodeMap = map[string]string{
 	"AL": "01",
@@ -84,10 +100,13 @@ var stateCodeToFIPSCodeMap = map[string]string{
 	"VI": "78",
 }
 
+// FIPSCodeFromStateCode returns the two-digit FIPS code for a USPS state code.
+// The lookup is exact and case-sensitive. The function does not trim spaces.
+// An unknown code returns an error that wraps [ErrUnknownCode].
 func FIPSCodeFromStateCode(stateCode string) (string, error) {
 	got, ok := stateCodeToFIPSCodeMap[stateCode]
 	if !ok {
-		return "", fmt.Errorf("unknown state code: %s", stateCode)
+		return "", &unknownCodeError{msg: fmt.Sprintf("unknown state code: %s", stateCode)}
 	}
 	return got, nil
 }
@@ -155,10 +174,14 @@ var fipsCodeToStateCodeMap = map[string]string{
 	"78": "VI",
 }
 
+// StateCodeFromFIPSCode returns the USPS state code for a two-digit FIPS code.
+// The lookup is exact and case-sensitive. The function does not trim spaces.
+// The FIPS code must include a leading zero when the value is less than 10.
+// An unknown code returns an error that wraps [ErrUnknownCode].
 func StateCodeFromFIPSCode(fipsCode string) (string, error) {
 	got, ok := fipsCodeToStateCodeMap[fipsCode]
 	if !ok {
-		return "", fmt.Errorf("unknown fips code: %s", fipsCode)
+		return "", &unknownCodeError{msg: fmt.Sprintf("unknown fips code: %s", fipsCode)}
 	}
 	return got, nil
 }
