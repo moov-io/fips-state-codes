@@ -49,3 +49,53 @@ func TestStateCodeFromFIPSCode_ErrorsOnUnknownStateCode(t *testing.T) {
 	require.Equal(t, "", result)
 	require.EqualError(t, err, "unknown fips code: "+inputCode)
 }
+
+func TestFIPSCodeFromStateCode_WrapsErrUnknownCode(t *testing.T) {
+	result, err := fips_state_codes.FIPSCodeFromStateCode("ZZ")
+	require.Equal(t, "", result)
+	require.EqualError(t, err, "unknown state code: ZZ")
+	require.ErrorIs(t, err, fips_state_codes.ErrUnknownCode)
+}
+
+func TestFIPSCodeFromStateCode_RequiresExactMatch(t *testing.T) {
+	for _, input := range []string{"il", " IL", "", "AA", "AE", "AP"} {
+		result, err := fips_state_codes.FIPSCodeFromStateCode(input)
+		require.Equal(t, "", result, input)
+		require.EqualError(t, err, "unknown state code: "+input, input)
+		require.ErrorIs(t, err, fips_state_codes.ErrUnknownCode, input)
+	}
+}
+
+func TestStateCodeFromFIPSCode_WrapsErrUnknownCode(t *testing.T) {
+	result, err := fips_state_codes.StateCodeFromFIPSCode("ZZ")
+	require.Equal(t, "", result)
+	require.EqualError(t, err, "unknown fips code: ZZ")
+	require.ErrorIs(t, err, fips_state_codes.ErrUnknownCode)
+}
+
+func TestStateCodeFromFIPSCode_RequiresExactMatch(t *testing.T) {
+	for _, input := range []string{"7", "017", " 17", ""} {
+		result, err := fips_state_codes.StateCodeFromFIPSCode(input)
+		require.Equal(t, "", result, input)
+		require.EqualError(t, err, "unknown fips code: "+input, input)
+		require.ErrorIs(t, err, fips_state_codes.ErrUnknownCode, input)
+	}
+}
+
+func TestOutlyingAreaCodes(t *testing.T) {
+	code, err := fips_state_codes.FIPSCodeFromStateCode("DC")
+	require.NoError(t, err)
+	require.Equal(t, "11", code)
+
+	code, err = fips_state_codes.FIPSCodeFromStateCode("PR")
+	require.NoError(t, err)
+	require.Equal(t, "72", code)
+
+	code, err = fips_state_codes.FIPSCodeFromStateCode("UM")
+	require.NoError(t, err)
+	require.Equal(t, "74", code)
+
+	state, err := fips_state_codes.StateCodeFromFIPSCode("11")
+	require.NoError(t, err)
+	require.Equal(t, "DC", state)
+}
