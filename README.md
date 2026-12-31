@@ -1,12 +1,11 @@
 [![Moov Banner Logo](https://user-images.githubusercontent.com/20115216/104214617-885b3c80-53ec-11eb-8ce0-9fc745fb5bfc.png)](https://github.com/moov-io)
 
 [![GoDoc](https://pkg.go.dev/badge/github.com/moov-io/fips-state-codes.svg)](https://pkg.go.dev/github.com/moov-io/fips-state-codes)
-[![Build Status](https://github.com/moov-io/fips-state-codes/workflows/Go/badge.svg)](https://github.com/moov-io/fips-state-codes/actions)
+[![Build Status](https://github.com/moov-io/fips-state-codes/actions/workflows/cgo.yml/badge.svg?branch=master)](https://github.com/moov-io/fips-state-codes/actions/workflows/cgo.yml)
 [![Coverage Status](https://codecov.io/gh/moov-io/fips-state-codes/branch/master/graph/badge.svg)](https://codecov.io/gh/moov-io/fips-state-codes)
-[![Go Report Card](https://goreportcard.com/badge/github.com/moov-io/fips-state-codes)](https://goreportcard.com/report/github.com/moov-io/fips-state-codes)
 [![Repo Size](https://img.shields.io/github/languages/code-size/moov-io/fips-state-codes?label=project%20size)](https://github.com/moov-io/fips-state-codes)
 [![Apache 2 License](https://img.shields.io/badge/license-Apache2-blue.svg)](https://raw.githubusercontent.com/moov-io/fips-state-codes/master/LICENSE)
-[![Slack Channel](https://slack.moov.io/badge.svg?bg=e01563&fgColor=fffff)](https://slack.moov.io/)
+[![Slack Channel](https://img.shields.io/badge/Slack-Moov-e01563?logo=slack)](https://slack.moov.io/)
 [![GitHub Stars](https://img.shields.io/github/stars/moov-io/fips-state-codes)](https://github.com/moov-io/fips-state-codes)
 [![X](https://img.shields.io/badge/X-follow%20%40moov-black)](https://x.com/moov)
 
